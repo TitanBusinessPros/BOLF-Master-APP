@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bread of Life Farms is a faith-based nonprofit in Oklahoma City, bringing hope, feeding communities, and building permanent homes for our homeless neighbors. Join us in our mission.">
+  <meta name="keywords" content="Bread of Life Farms, Oklahoma City nonprofit, faith-based charity, homeless housing, community meals, Oklahoma nonprofit, farming, forever homes">
+  <meta name="geo.region" content="US-OK">
+  <meta name="geo.placename" content="Oklahoma City">
+  <meta name="geo.position" content="35.467560;-97.516428">
+  <meta name="ICBM" content="35.467560, -97.516428">
+  <meta property="og:title" content="Bread of Life Farms | Faith, Farming, Forever Homes">
+  <meta property="og:description" content="Bringing hope, feeding communities, and building permanent homes for our homeless neighbors in Oklahoma City.">
+  <meta property="og:image" content="https://github.com/TitanBusinessPros/BOLF-App-1/raw/main/Logo-BOLF.png">
+  <meta property="og:url" content="https://www.breadoflifefarms.org/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://github.com/TitanBusinessPros/BOLF-App-1/raw/main/Logo-BOLF.png">
+  <title>Bread of Life Farms — Faith, Farming, Forever Homes | Oklahoma City</title>
+  <link rel="icon" type="image/png" href="https://github.com/TitanBusinessPros/BOLF-App-1/raw/main/Favicon-BOLF.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(145deg, #0a1a1a 0%, #0b2a1f 100%);
+      color: #e0f2e8;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: linear-gradient(rgba(80,200,120,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(80,200,120,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    header, main, footer { width: 100%; max-width: 1400px; padding: 1.5rem 2.5rem; position: relative; z-index: 2; }
+    .logo-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .site-url-top {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      background: rgba(255,255,255,0.06);
+      padding: 0.3rem 2rem;
+      border-radius: 60px;
+      display: inline-block;
+      border: 1px solid #6fbf4c88;
+      color: #c3f5b0;
+      margin-bottom: 0.75rem;
+    }
+    .site-url-top a {
+      color: #c3f5b0;
+      text-decoration: none;
+    }
+    .site-url-top a:hover {
+      color: #ffdd88;
+      text-decoration: underline;
+    }
+    .logo-container {
+      /* reduced size by 50% from previous 840px */
+      width: min(420px, 45%);
+      margin: 0.5rem 0 0.5rem;
+    }
+    .logo-container img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1/1;
+      object-fit: contain;
+      display: block;
+    }
+    .tools-message {
+      text-align: center;
+      max-width: 1100px;
+      margin: 1rem auto 1.8rem;
+      background: rgba(10, 30, 20, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid #aaffaa88;
+      border-radius: 50px;
+      padding: 1.6rem 2.2rem;
+      font-size: 1.2rem;
+      color: #e0ffe0;
+      line-height: 1.6;
+    }
+    .tools-message strong {
+      color: #ffeeaa;
+      font-weight: 700;
+    }
+    .tools-message .highlight {
+      color: #b3ffaa;
+      font-weight: 600;
+    }
+    .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 2rem 0 3rem; }
+    .tool-card {
+      background: rgba(15,35,28,0.75); backdrop-filter: blur(12px);
+      border: 2px solid #6fbf4ccc; border-radius: 40px; padding: 2rem 1.2rem 1.8rem;
+      box-shadow: 0 20px 40px -16px #000, 0 0 28px #6fbf4c99;
+      transition: 0.25s ease; display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .tool-card:hover { transform: translateY(-12px) scale(1.02); border-color: #f5b042; box-shadow: 0 0 45px #ffbb44; }
+    .tool-card a { display: block; width: 100%; max-width: 260px; border-radius: 30px; margin-bottom: 1.5rem; border: 3px solid #6fbf4c; text-decoration: none; }
+    .tool-card a:hover { border-color: #ffcc66; }
+    .tool-card img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: contain; background: #14281e; border-radius: 27px; transition: transform 0.3s; }
+    .tool-card a:hover img { transform: scale(1.08); filter: drop-shadow(0 0 12px #b3ffa7); }
+    /* Removed h3 styling – we now show only the verse */
+    .tool-card .verse {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #e8f5e0;
+      font-style: italic;
+      line-height: 1.5;
+      padding: 0 0.5rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 30px;
+      padding: 0.6rem 1rem;
+      width: 100%;
+    }
+
+    /* Stage images – full width, stacked vertically */
+    .stage-section {
+      margin: 2.5rem 0 3rem;
+      padding: 1.5rem 1rem;
+      background: rgba(15, 35, 25, 0.5);
+      backdrop-filter: blur(6px);
+      border-radius: 60px 20px 60px 20px;
+      border: 1px solid #6fbf4c88;
+    }
+    .stage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .stage-item {
+      width: 100%;
+      max-width: 1000px;  /* keeps it from being too wide on huge screens */
+      text-align: center;
+    }
+    .stage-item h4 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f5ffb0, #7ee081);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+    }
+    .stage-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 30px;
+      border: 2px solid #aaffaa88;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      transition: transform 0.3s;
+    }
+    .stage-item img:hover { transform: scale(1.01); }
+
+    footer {
+      background: rgba(5,20,12,0.96); backdrop-filter: blur(16px);
+      border-top: 2px solid #6fbf4c; border-radius: 60px 60px 0 0;
+      padding: 2.5rem 2rem 2rem; text-align: center;
+    }
+    .footer-brand {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #b9f5a5, #ffdd88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .footer-tagline {
+      font-size: 1.2rem;
+      color: #e0f5d5;
+      margin: 0.5rem 0 1rem;
+    }
+    .footer-contact {
+      background: rgba(80,180,80,0.12);
+      border: 1px solid #ffcc66aa;
+      border-radius: 60px;
+      padding: 1rem 1.8rem;
+      margin: 1.2rem auto;
+      max-width: 700px;
+      font-size: 1.1rem;
+    }
+    .footer-contact a {
+      color: #c3f5b0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-contact a:hover { color: #ffdd88; }
+    .footer-copyright {
+      border-top: 1px solid #6fbf4c80;
+      padding-top: 1.8rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #b0cfb0;
+    }
+    @media (max-width: 1000px) { .grid-container { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) {
+      .grid-container { grid-template-columns: 1fr; }
+      .tools-message { font-size: 1rem; padding: 1.2rem; }
+      .logo-container { width: min(300px, 70%); }
+      .stage-item { max-width: 100%; }
+      footer { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-header">
+      <!-- Website URL at the top – now clickable -->
+      <div class="site-url-top">
+        <a href="https://www.breadoflifefarms.org/" target="_blank">🌾 www.breadoflifefarms.org</a>
+      </div>
+
+      <div class="logo-container">
+        <img src="https://github.com/TitanBusinessPros/BOLF-App-1/raw/main/Logo-BOLF.png" alt="Bread of Life Farms Logo">
+      </div>
+
+      <!-- Reworded tools message for Bread of Life Farms -->
+      <div class="tools-message">
+        <strong>🚀 Free Small Business Tools – Built for You!</strong><br>
+        Bread of Life Farms isn’t just about feeding the hungry and building homes – we’re also passionate about empowering our community.  
+        That’s why we’ve created this <strong>completely free app</strong> packed with powerful tools: QR code maker, business card designer, invoice generator, and more!  
+        Whether you're starting a new venture or growing an existing one, these resources are here to support you.  
+        <span class="highlight">Check back often – we’re always adding new tools to help you succeed!</span> 💼✨
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 12 app cards – now only image + verse, no tree‑trimming titles -->
+    <div id="services-grid" class="grid-container"></div>
+
+    <!-- Stage images – full width, stacked vertically -->
+    <div class="stage-section">
+      <div class="stage-grid">
+        <div class="stage-item">
+          <h4>Stage-1</h4>
+          <img src="https://github.com/TitanBusinessPros/BOLF-App-1/raw/main/BOLF-Land-Chart-1.png" alt="Bread of Life Farms Stage 1" loading="lazy">
+        </div>
+        <div class="stage-item">
+          <h4>Stage-2</h4>
+          <img src="https://github.com/TitanBusinessPros/BOLF-App-1/raw/main/BOLF-Land-Chart-2.png" alt="Bread of Life Farms Stage 2" loading="lazy">
+        </div>
+        <div class="stage-item">
+          <h4>Stage-3</h4>
+          <img src="https://github.com/TitanBusinessPros/BOLF-App-1/raw/main/BOLF-Land-Chart-3.png" alt="Bread of Life Farms Stage 3" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-brand">Bread Of Life Farms</div>
+    <div class="footer-tagline">— Est. 2026 · Oklahoma, USA</div>
+    <p style="font-size:1.1rem; max-width:800px; margin:0.5rem auto;">
+      Bringing hope, feeding communities, and building permanent homes for our homeless neighbors.
+    </p>
+    <div class="footer-contact">
+      <a href="tel:+14059988232">📞 405-998-8232</a> &nbsp;|&nbsp;
+      <a href="mailto:info@breadoflifefarms.org">✉️ info@breadoflifefarms.org</a> &nbsp;|&nbsp;
+      📬 P.O. Box 104, Pauls Valley, OK 73075
+    </div>
+    <div style="margin:0.5rem 0;">
+      🌐 <a href="https://www.breadoflifefarms.org/" style="color:#c3f5b0; text-decoration:none; font-weight:500;">www.breadoflifefarms.org</a>
+    </div>
+    <div class="footer-copyright">
+      © 2026 Bread Of Life Farms — Faith, Farming, Forever Homes
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // The 12 app links – keep the original URLs
+      const imageLinks = [
+        "https://titanbusinesspros.github.io/BOLF-App-1/",
+        "https://titanbusinesspros.github.io/T-2/",
+        "https://titanbusinesspros.github.io/T-3/",
+        "https://titanbusinesspros.github.io/T-4/",
+        "https://titanbusinesspros.github.io/T-5/",
+        "https://titanbusinesspros.github.io/T-6/",
+        "https://titanbusinesspros.github.io/T-7/",
+        "https://titanbusinesspros.github.io/T-8/",
+        "https://titanbusinesspros.github.io/T-9/",
+        "https://titanbusinesspros.github.io/T-10/",
+        "https://titanbusinesspros.github.io/T-11/",
+        "https://titanbusinesspros.github.io/T-12/"
+      ];
+      const fallbackLink = "https://titanbusinesspros.github.io/CSPM-QR-Code/";
+
+      // Keep original images but remove titles – only verses remain
+      const servicesData = [
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/QR-T.png", verse: "“The Lord is my shepherd; I shall not want.” — Psalm 23:1" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/Digital%20Business%20Card%20Maker.png", verse: "“The Lord is my light and my salvation; whom shall I fear?” — Psalm 27:1" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/Quote%20Estimate%20Generator.png", verse: "“Taste and see that the Lord is good; blessed is the one who takes refuge in him.” — Psalm 34:8" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/Watermark%20Tool.png", verse: "“Delight yourself in the Lord, and he will give you the desires of your heart.” — Psalm 37:4" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/Neon%20Flyer%20Builder.png", verse: "“Be still, and know that I am God.” — Psalm 46:10" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/PTB-T.png", verse: "“This is the day that the Lord has made; let us rejoice and be glad in it.” — Psalm 118:24" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/DSV-T.png", verse: "“Trust in the Lord with all your heart and lean not on your own understanding.” — Proverbs 3:5-6" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/NDA%20Builder.png", verse: "“Honor the Lord with your wealth, with the firstfruits of all your crops.” — Proverbs 3:9-10" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/SOP-T.png", verse: "“Commit to the Lord whatever you do, and he will establish your plans.” — Proverbs 16:3" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/PW-T.png", verse: "“The name of the Lord is a fortified tower; the righteous run to it and are safe.” — Proverbs 18:10" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/EHM-T.png", verse: "“I lift up my eyes to the mountains—where does my help come from? My help comes from the Lord.” — Psalm 121:1-2" },
+        { img: "https://github.com/TitanBusinessPros/MWO-SB/raw/main/event-1.png", verse: "“Give thanks to the Lord, for he is good. His love endures forever.” — Psalm 136:1" }
+      ];
+
+      const grid = document.getElementById('services-grid');
+      if (grid) {
+        let html = '';
+        for (let i = 0; i < servicesData.length; i++) {
+          const service = servicesData[i];
+          let clickUrl = (imageLinks[i] && imageLinks[i].trim() !== "") ? imageLinks[i] : fallbackLink;
+          html += `
+            <div class="tool-card">
+              <a href="${clickUrl}" target="_blank" rel="noopener">
+                <img src="${service.img}" alt="Bread of Life Farms app" loading="lazy">
+              </a>
+              <div class="verse">${service.verse}</div>
+            </div>
+          `;
+        }
+        grid.innerHTML = html;
+      }
+    })();
+  </script>
+</body>
+</html>
